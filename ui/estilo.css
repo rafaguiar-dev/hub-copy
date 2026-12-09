@@ -220,3 +220,8 @@ code { background: var(--fundo); padding: 1px 6px; border-radius: 5px; font-size
   .modal-info { width: auto; }
   .seta { display: none; }
 }
+
+/* assinatura no fim dos filtros */
+.assinatura { padding: 18px 2px 6px; font-size: 12px; color: var(--texto3); }
+.assinatura a { color: var(--texto2); text-decoration: none; border-bottom: 1px dotted var(--texto3); }
+.assinatura a:hover { color: var(--ouro); border-bottom-color: var(--ouro); }

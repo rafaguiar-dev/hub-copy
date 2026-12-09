@@ -116,6 +116,7 @@ function desenharFiltros() {
     for (const a of base) for (const v of g.valores(a)) cont.set(v, (cont.get(v) || 0) + 1);
     let opcoes = g.opcoes ? [...g.opcoes] : [...cont.keys()].sort((x, y) => cont.get(y) - cont.get(x)).slice(0, 40);
     const marcados = E.filtros[g.chave] || new Set();
+    if (!marcados.size && !E.avatares.some((a) => g.valores(a).length)) continue;  // grupo que ninguém usa ainda
     for (const m of marcados) if (!opcoes.includes(m)) opcoes.push(m);      // opção marcada sempre aparece
     if (!opcoes.length) continue;
     html.push(`<div class="grupo"><h4>${esc(g.nome)}${marcados.size ? `<span class="n">${marcados.size}</span>` : ''}</h4><div class="chips">`);
