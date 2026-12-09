@@ -18,6 +18,11 @@
     if (!ev.target.closest('button, input, select, label, a')) hub.winMax();
   });
 
+  // Ctrl+F vai pra busca (como no navegador)
+  document.addEventListener('keydown', (ev) => {
+    if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'f') { ev.preventDefault(); $('busca').focus(); $('busca').select(); }
+  });
+
   // ---- filtros
   const quando = (s) => s ? new Date(s * 1000).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
   async function info() {
