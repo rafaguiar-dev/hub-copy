@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HUB COPY</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23e8b04a'/><circle cx='16' cy='13' r='5' fill='%2316130f'/><path d='M7 27c1-6 5-8 9-8s8 2 9 8z' fill='%2316130f'/></svg>">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <div class="marca"><span class="logo"></span><b>HUB</b>&nbsp;COPY</div>
+  <label class="busca">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="busca" type="search" placeholder="Buscar por nome ou etiqueta…" autocomplete="off">
+  </label>
+  <div class="contagem" id="contagem">carregando…</div>
+  <select id="ordem" title="Ordem">
+    <option value="novos">Mais novos</option>
+    <option value="antigos">Mais antigos</option>
+    <option value="nome">Nome (A–Z)</option>
+  </select>
+  <div class="tam" title="Tamanho das capas">
+    <button data-tam="p" aria-label="Capas pequenas">▪</button><button data-tam="m" aria-label="Capas médias">◼</button><button data-tam="g" aria-label="Capas grandes">⬛</button>
+  </div>
+  
+  <div class="conta" id="estadoLista"></div>
+  <button class="icone-bt" id="btRecarregar" title="Buscar filtros novos"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg></button>
+  
+</header>
+
+<div class="corpo">
+  <aside class="filtros" id="filtros">
+    <div class="filtros-topo">
+      <span>Filtros</span>
+      <button id="limpar" class="link">limpar</button>
+    </div>
+    <div class="opcoes">
+      <label class="opcao"><input type="checkbox" id="semTarja"> Esconder com tarja preta <span class="q" id="qTarja"></span></label>
+      <label class="opcao"><input type="checkbox" id="semRepetidos"> Esconder repetidos <span class="q" id="qRep"></span></label>
+    </div>
+    <div id="grupos"></div>
+  </aside>
+
+  <main class="area">
+    <div class="grade" id="grade"></div>
+    <div id="mais" class="mais"></div>
+    <div class="vazio" id="vazio" hidden></div>
+  </main>
+
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-caixa">
+    <button class="fechar" id="modalFechar" aria-label="Fechar">×</button>
+    <button class="seta esq" id="ant" aria-label="Anterior">‹</button>
+    <button class="seta dir" id="prox" aria-label="Próximo">›</button>
+    <div class="modal-img"><img id="modalImg" alt=""></div>
+    <div class="modal-info">
+      <h2 id="modalNome"></h2>
+      <div class="meta" id="modalMeta"></div>
+      <div id="modalEtiquetas"></div>
+      <div class="acoes">
+        <a class="botao grande" id="baixar" download>Baixar imagem</a>
+        <button class="botao sec" id="copiar">Copiar código</button>
+      </div>
+      <p class="dica" id="dicaCodigo">Mande o código para o editor: com ele achamos o avatar certo no DreamFace.</p>
+    </div>
+  </div>
+</div>
+
+
+<div class="toast" id="toast"></div>
+
+<div class="atualiza" id="atualiza" hidden></div>
+<div class="winctl" id="winctl">
+  <button id="wMin" title="Minimizar"><svg viewBox="0 0 12 12"><path d="M2 6.5h8"/></svg></button>
+  <button id="wMax" title="Maximizar"><svg viewBox="0 0 12 12"><rect x="2.5" y="2.5" width="7" height="7" rx="1"/></svg></button>
+  <button id="wClose" class="x" title="Fechar"><svg viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button>
+</div>
+<link rel="stylesheet" href="janela.css">
+
+<script src="app.js"></script>
+<script src="janela.js"></script>
+</body>
+</html>

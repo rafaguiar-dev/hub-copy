@@ -1,0 +1,77 @@
+{
+  "name": "hub-copy",
+  "productName": "HUB COPY",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HUB COPY: a vitrine dos avatares da operação, com filtros, pra escolher rápido o avatar certo.",
+  "author": "Rafael Aguiar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rafaguiar-dev/hub-copy.git"
+  },
+  "main": "main.js",
+  "scripts": {
+    "ui": "node scripts/copiar-ui.js",
+    "start": "node scripts/copiar-ui.js && electron .",
+    "icone": "electron scripts/icone.js",
+    "filtros": "node scripts/publicar-filtros.js",
+    "dist": "node scripts/copiar-ui.js && electron-builder --win nsis --publish never",
+    "publicar": "node scripts/publicar.js"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.rafaguiar.hubcopy",
+    "productName": "HUB COPY",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "ui/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "dados/filtros.hub",
+        "to": "filtros.hub"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "build/icon.png",
+      "category": "public.app-category.productivity"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "HUB COPY",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "HUB-COPY-Setup-${version}.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "rafaguiar-dev",
+        "repo": "hub-copy",
+        "releaseType": "release"
+      }
+    ]
+  }
+}
