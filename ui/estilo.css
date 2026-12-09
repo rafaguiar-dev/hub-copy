@@ -28,11 +28,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .marca { display: flex; align-items: center; gap: 2px; font-size: 16px; letter-spacing: .08em; white-space: nowrap; }
 .marca b { color: var(--ouro); }
-.logo {
-  width: 26px; height: 26px; border-radius: 7px; margin-right: 10px; background: var(--ouro);
-  -webkit-mask: radial-gradient(circle at 50% 40%, #000 5px, transparent 5.5px), linear-gradient(#000, #000);
-  -webkit-mask-composite: xor; mask-composite: exclude;
-}
+.logo { width: 26px; height: 26px; margin-right: 10px; flex: none; display: block; }
 .busca {
   flex: 1; max-width: 520px; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px;
   background: var(--fundo2); border: 1px solid var(--linha); border-radius: 999px;

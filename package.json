@@ -1,7 +1,7 @@
 {
   "name": "hub-copy",
   "productName": "HUB COPY",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "HUB COPY: a vitrine dos avatares da operação, com filtros, pra escolher rápido o avatar certo.",
   "author": "Rafael Aguiar",
